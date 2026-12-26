@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #FAF9F6;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F3F1EA;
+  --color-border-warm: #E5E2D9;
+  --color-border-strong: #D4D0C4;
+
+  --color-ink: #1F241D;
+  --color-ink-muted: #586054;
+  --color-ink-subtle: #788073;
+
+  --color-olive: #58694B;
+  --color-olive-hover: #47563C;
+  --color-olive-soft: #EEF2EA;
+  --color-olive-border: #CDD7C4;
+
+  --color-sky-accent: #4480B5;
+  --color-sky-soft: #ECF4FB;
+  --color-sky-border: #C7DFEE;
+
+  --color-urgent: #B84A32;
+  --color-urgent-soft: #FCF0EC;
+  --color-urgent-border: #F2CFC4;
+
+  --color-amber-warm: #9A6316;
+  --color-amber-soft: #FDF6E7;
+  --color-amber-border: #EED9AC;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
