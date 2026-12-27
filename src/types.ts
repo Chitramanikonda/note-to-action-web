@@ -4,11 +4,14 @@ export type TaskUrgency = 'needs immediate attention' | 'normal';
 
 export type TaskFilter = 'all' | 'urgent' | 'needs_review' | 'completed';
 
+export type EmailNotificationStatus = 'drafted' | 'queued' | 'sent' | 'failed';
+
 export interface EmailAction {
   should_send: boolean;
   to: string;
   subject: string;
   body: string;
+  status?: EmailNotificationStatus;
 }
 
 export interface TaskItem {

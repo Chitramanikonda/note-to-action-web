@@ -11,7 +11,7 @@ export const SETTINGS_STORAGE_KEY = 'note-to-action-settings-v1';
 export const SAMPLE_TRANSCRIPTS: SampleTranscript[] = [
   {
     id: 'household-urgent',
-    label: 'Urgent Household Sync (<24h)',
+    label: 'Household Planning',
     description: 'Kitchen leak repair, school permission slip, and pharmacy pickup',
     transcript: `Sunday evening kitchen sync:
 Maya: Quick heads-up before Monday starts — the pipe under the kitchen sink started dripping again. Alex, can you call the plumber first thing tomorrow morning before 9 AM so it doesn't ruin the cabinet?
@@ -60,8 +60,9 @@ export const SAMPLE_PREVIEW_RESULT: ExtractionResult = {
       completed: false,
       email_action: {
         should_send: true,
+        status: 'drafted',
         to: 'alex.home@example.com',
-        subject: 'Urgent (<24h): Call plumber for kitchen sink leak by 9 AM',
+        subject: 'Urgent · Within 24h: Call plumber for kitchen sink leak by 9 AM',
         body: 'Hi Alex,\n\nQuick reminder from our Sunday kitchen sync: please call the plumber first thing tomorrow morning before 9:00 AM to inspect the dripping pipe under the kitchen sink before it damages the cabinet.\n\n— Note to Action',
       },
     },
@@ -80,8 +81,9 @@ export const SAMPLE_PREVIEW_RESULT: ExtractionResult = {
       completed: false,
       email_action: {
         should_send: true,
+        status: 'drafted',
         to: 'maya.home@example.com',
-        subject: 'Urgent (<24h): Leo’s permission slip & $25 fee due by 3 PM',
+        subject: 'Urgent · Within 24h: Leo’s permission slip & $25 fee due by 3 PM',
         body: 'Hi Maya,\n\nReminder to sign Leo’s field trip permission slip and bring the $25 fee to the school office before 3:00 PM tomorrow.\n\n— Note to Action',
       },
     },
@@ -100,6 +102,7 @@ export const SAMPLE_PREVIEW_RESULT: ExtractionResult = {
       completed: false,
       email_action: {
         should_send: true,
+        status: 'drafted',
         to: 'priya.family@example.com',
         subject: 'Reminder: Pick up Grandpa’s prescription at Oakridge Pharmacy by 5 PM',
         body: 'Hi Priya,\n\nThanks for offering to swing by Oakridge Pharmacy around 4:30 PM tomorrow to pick up Grandpa’s prescription refill before the 5:00 PM cutoff.\n\n— Note to Action',

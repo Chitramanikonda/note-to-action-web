@@ -15,17 +15,17 @@ export function SummaryBanner({ summary, stats }: SummaryBannerProps) {
         stats.completed > 0 ? `${stats.completed} done` : 'Extracted items',
     },
     {
-      label: 'Urgent (<24h)',
+      label: 'Urgent · Within 24h',
       value: stats.urgent,
       valueClass: stats.urgent > 0 ? 'text-[#B84A32]' : 'text-[#586054]',
-      caption: stats.urgent > 0 ? 'Immediate attention' : 'None flagged',
+      caption: stats.urgent > 0 ? 'Due within 24 hours' : 'None flagged',
     },
     {
       label: 'Emails Triggered',
       value: stats.emailsTriggered,
       valueClass: stats.emailsTriggered > 0 ? 'text-[#4480B5]' : 'text-[#586054]',
       caption:
-        stats.emailsTriggered > 0 ? 'Notifications queued' : 'No emails sent',
+        stats.emailsTriggered > 0 ? 'Notifications triggered' : 'No emails triggered',
     },
     {
       label: 'Needs Review',

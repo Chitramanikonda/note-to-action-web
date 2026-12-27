@@ -118,6 +118,21 @@ function normalizeUrgency(value: unknown, priority: TaskPriority): TaskUrgency {
   return priority === 'high' ? 'needs immediate attention' : 'normal';
 }
 
+function normalizeEmailStatus(
+  value: unknown
+): EmailAction['status'] | undefined {
+  const normalized = asString(value).toLowerCase();
+  if (
+    normalized === 'drafted' ||
+    normalized === 'queued' ||
+    normalized === 'sent' ||
+    normalized === 'failed'
+  ) {
+    return normalized;
+  }
+  return undefined;
+}
+
 function normalizeEmailAction(raw: unknown): EmailAction | undefined {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
     return undefined;
@@ -128,12 +143,14 @@ function normalizeEmailAction(raw: unknown): EmailAction | undefined {
   const to = asString(obj.to);
   const subject = asString(obj.subject);
   const body = asString(obj.body);
+  const status = normalizeEmailStatus(obj.status ?? obj.delivery_status);
 
   return {
     should_send,
     to,
     subject,
     body,
+    ...(status ? { status } : {}),
   };
 }
 
